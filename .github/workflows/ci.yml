@@ -46,7 +46,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       # La couverture minimale (100 %) est imposée dans pyproject.toml
       - run: pytest --cov-report=xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest'
         with:
           name: coverage
