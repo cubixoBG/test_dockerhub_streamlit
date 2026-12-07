@@ -73,7 +73,7 @@ Chaque page est testée comme un vrai utilisateur avec `streamlit.testing.v1.App
 À chaque push et pull request :
 
 1. **Lint** : `ruff check` et `ruff format --check`
-2. **Tests** sur Ubuntu, Windows et macOS, couverture 100 % obligatoire
+2. **Tests** sur Ubuntu et Windows, couverture 100 % obligatoire
 3. **Audit de sécurité** des dépendances avec `pip-audit`
 4. **Docker** : lint du Dockerfile (hadolint), build, démarrage du conteneur et test de santé, puis build multi-plateforme amd64 + arm64
 
