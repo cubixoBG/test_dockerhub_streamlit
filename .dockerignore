@@ -9,3 +9,6 @@ tests/
 coverage.xml
 pyproject.toml
 requirements-dev.txt
+.scannerwork/
+ruff-report.json
+sonar-project.properties

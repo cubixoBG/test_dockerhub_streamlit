@@ -63,6 +63,41 @@ jobs:
       - run: pip install pip-audit
       - run: pip-audit -r requirements.txt
 
+  sonarqube:
+    name: Analyse SonarQube
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+    steps:
+      - name: Secrets SonarQube absents, analyse sautée
+        if: env.SONAR_TOKEN == '' || env.SONAR_HOST_URL == ''
+        run: echo "::notice::Ajoutez SONAR_TOKEN et SONAR_HOST_URL dans les secrets du dépôt pour activer SonarQube."
+      - uses: actions/checkout@v5
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+        with:
+          fetch-depth: 0 # historique complet pour l'analyse des nouveaux changements
+      - uses: actions/download-artifact@v4
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+        with:
+          name: coverage
+      - uses: actions/setup-python@v6
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+        with:
+          python-version: "3.12"
+      - name: Rapport ruff pour SonarQube
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+        run: |
+          pip install ruff==0.17.6
+          ruff check --output-format=json --exit-zero . > ruff-report.json
+      - uses: SonarSource/sonarqube-scan-action@v6
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+      # Fait échouer la CI si la Quality Gate n'est pas passée
+      - uses: SonarSource/sonarqube-quality-gate-action@v1
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+        timeout-minutes: 5
+
   docker:
     name: Image Docker
     needs: tests
