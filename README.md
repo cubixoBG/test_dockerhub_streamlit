@@ -1,5 +1,7 @@
 # Exo1 – Application Streamlit d'exploration de données CSV
 
+[![CI](https://github.com/cubixoBG/test_dockerhub_streamlit/actions/workflows/ci.yml/badge.svg)](https://github.com/cubixoBG/test_dockerhub_streamlit/actions/workflows/ci.yml)
+
 ## Overview
 
 Application web Streamlit pour importer un fichier CSV et l'analyser sans écrire de code. Elle est pensée pour le jeu de données océanographiques **CalCOFI** (`bottle.csv` : température, salinité, oxygène, profondeur…) mais accepte n'importe quel CSV.
@@ -21,7 +23,9 @@ L'application est livrée en image Docker multi-plateforme : elle tourne de la m
 - `app.py` : page d'accueil
 - `pages/` : pages explo, filtrage, visu, cache
 - `utils/donnees.py` : fonctions de chargement et de traitement (mises en cache)
+- `tests/` : tests unitaires (pytest + `streamlit.testing`)
 - `Dockerfile`, `requirements.txt` : construction de l'image
+- `.github/workflows/ci.yml` : intégration continue
 
 ## Lancer avec Docker (Windows et Mac)
 
@@ -52,6 +56,28 @@ streamlit run app.py
 ```
 
 Ouvrir ensuite http://localhost:8501.
+
+## Tests et qualité
+
+```bash
+pip install -r requirements-dev.txt
+pytest            # tests + couverture (100 % exigé)
+ruff check .      # lint
+ruff format .     # mise en forme
+```
+
+Chaque page est testée comme un vrai utilisateur avec `streamlit.testing.v1.AppTest` (import d'un CSV simulé, clics sur les filtres…). La couverture lignes **et** branches doit rester à 100 %, sinon `pytest` échoue.
+
+### Intégration continue (GitHub Actions)
+
+À chaque push et pull request :
+
+1. **Lint** : `ruff check` et `ruff format --check`
+2. **Tests** sur Ubuntu, Windows et macOS, couverture 100 % obligatoire
+3. **Audit de sécurité** des dépendances avec `pip-audit`
+4. **Docker** : lint du Dockerfile (hadolint), build, démarrage du conteneur et test de santé, puis build multi-plateforme amd64 + arm64
+
+Dependabot propose chaque semaine les mises à jour des dépendances Python, des actions GitHub et de l'image Docker.
 
 ## Construire l'image multi-plateforme (amd64 + arm64)
 

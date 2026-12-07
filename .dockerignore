@@ -3,3 +3,9 @@ __pycache__/
 venv/
 *.pyc
 .git/
+.github/
+tests/
+.coverage
+coverage.xml
+pyproject.toml
+requirements-dev.txt

@@ -1,5 +1,5 @@
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
 st.title("Exploration de données")
 uploaded_file = st.file_uploader("Importer un fichier CSV", type=["csv"])

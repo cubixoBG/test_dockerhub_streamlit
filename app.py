@@ -1,6 +1,6 @@
 import streamlit as st
-from utils.donnees import charger_donnees, traiter_donnees
 
+from utils.donnees import charger_donnees, traiter_donnees
 
 st.title("Votre chargement de données")
 

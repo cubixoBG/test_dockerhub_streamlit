@@ -1,5 +1,6 @@
-import streamlit as st
 import plotly.express as px
+import streamlit as st
+
 from utils.donnees import charger_donnees, traiter_donnees
 
 st.title("Visualisations du dataset CalCOFI")
@@ -17,6 +18,7 @@ def choix(label, nom_calcofi, cle):
     """Selectbox sur les colonnes numériques, pré-réglée sur la colonne CalCOFI si elle existe."""
     index = colonnes_num.index(nom_calcofi) if nom_calcofi in colonnes_num else 0
     return st.selectbox(label, colonnes_num, index=index, key=cle)
+
 
 echantillon = df.sample(min(5000, len(df)), random_state=0)
 
@@ -40,16 +42,14 @@ with onglets[2]:
     x = choix("Axe X", "Salnty", "ts_x")
     y = choix("Axe Y", "T_degC", "ts_y")
     couleur = choix("Couleur", "Depthm", "ts_c")
-    st.plotly_chart(px.scatter(echantillon, x=x, y=y, color=couleur, opacity=0.5,
-                               color_continuous_scale="Viridis"))
+    st.plotly_chart(px.scatter(echantillon, x=x, y=y, color=couleur, opacity=0.5, color_continuous_scale="Viridis"))
 
 with onglets[3]:
     st.caption("Corrélations entre variables numériques (1 = liées, -1 = opposées).")
     par_defaut = [c for c in ["Depthm", "T_degC", "Salnty", "O2ml_L", "STheta", "ChlorA"] if c in colonnes_num]
     choisies = st.multiselect("Variables", colonnes_num, default=par_defaut or colonnes_num[:5])
     if len(choisies) > 1:
-        st.plotly_chart(px.imshow(df[choisies].corr(), text_auto=".2f", zmin=-1, zmax=1,
-                                  color_continuous_scale="RdBu_r"))
+        st.plotly_chart(px.imshow(df[choisies].corr(), text_auto=".2f", zmin=-1, zmax=1, color_continuous_scale="RdBu_r"))
 
 with onglets[4]:
     st.caption("Nombre de mesures par modalité d'une variable catégorielle.")
