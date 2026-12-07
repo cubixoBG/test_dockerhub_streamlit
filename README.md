@@ -1,10 +1,27 @@
 # Exo1 – Application Streamlit d'exploration de données CSV
 
-Application Streamlit pour importer un fichier CSV, l'explorer, le filtrer et le visualiser.
+## Overview
 
-- `app.py` : page d'accueil (import du CSV, variables numériques / catégorielles)
+Application web Streamlit pour importer un fichier CSV et l'analyser sans écrire de code. Elle est pensée pour le jeu de données océanographiques **CalCOFI** (`bottle.csv` : température, salinité, oxygène, profondeur…) mais accepte n'importe quel CSV.
+
+L'application est livrée en image Docker multi-plateforme : elle tourne de la même façon sur Windows, Mac Intel et Mac Apple Silicon (M1/M2/M3).
+
+| Page | Ce qu'elle fait |
+|------|-----------------|
+| **Accueil** (`app.py`) | Import du CSV, aperçu des premières lignes, séparation des variables numériques et catégorielles avec leurs statistiques descriptives |
+| **Explo** | Affichage du tableau complet et choix des colonnes à afficher |
+| **Filtrage** | Filtre sur les valeurs d'une colonne catégorielle, puis moyenne d'une colonne numérique par groupe en graphique en barres |
+| **Visu** | Graphiques interactifs Plotly en 5 onglets : distribution, profil vertical (variable selon la profondeur), diagramme température-salinité, matrice de corrélations, nombre de mesures par station |
+| **Cache** | Démonstration de la mise en cache (`st.cache_data`) avec ajout d'une colonne de température en °F |
+
+**Technologies :** Python 3.12, Streamlit, pandas, Plotly, Docker.
+
+### Structure du projet
+
+- `app.py` : page d'accueil
 - `pages/` : pages explo, filtrage, visu, cache
-- `utils/donnees.py` : fonctions de chargement et de traitement
+- `utils/donnees.py` : fonctions de chargement et de traitement (mises en cache)
+- `Dockerfile`, `requirements.txt` : construction de l'image
 
 ## Lancer avec Docker (Windows et Mac)
 
